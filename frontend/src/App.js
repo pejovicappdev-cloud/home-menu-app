@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-do
 import './styles/App.css';
 import MealList from './components/MealList';
 import MealForm from './components/MealForm';
+import MealDetail from './components/MealDetail';
 import WeeklyMenu from './components/WeeklyMenu';
 import MenuHistory from './components/MenuHistory';
 
@@ -37,6 +38,7 @@ function App() {
             <Route path="/" element={<MealList />} />
             <Route path="/meal/new" element={<MealForm />} />
             <Route path="/meal/edit/:id" element={<MealForm />} />
+            <Route path="/meal/:id" element={<MealDetail />} />
             <Route path="/menu" element={<WeeklyMenu />} />
             <Route path="/history" element={<MenuHistory />} />
           </Routes>

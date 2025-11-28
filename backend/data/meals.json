@@ -36,7 +36,13 @@
     ],
     "meal_types": [
       "lunch"
-    ]
+    ],
+    "meal_source": "Kuća",
+    "recipe": {
+      "servings": 3,
+      "ingredients": "Ćuretina 499 g",
+      "instructions": "Sve lepo skuvati"
+    }
   },
   {
     "id": 5,
@@ -48,7 +54,8 @@
     ],
     "meal_types": [
       "lunch"
-    ]
+    ],
+    "meal_source": "Nikola promet"
   },
   {
     "id": 6,
@@ -69,7 +76,8 @@
     "meal_types": [
       "dinner",
       "lunch"
-    ]
+    ],
+    "meal_source": "Walter"
   },
   {
     "id": 8,
@@ -80,6 +88,15 @@
       "breakfast",
       "dinner"
     ]
+  },
+  {
+    "id": 9,
+    "name": "Šnicle u crvenom sosu",
+    "picture_path": null,
+    "links": [],
+    "meal_types": [
+      "lunch"
+    ],
+    "meal_source": "Kuća"
   }
 ]
-

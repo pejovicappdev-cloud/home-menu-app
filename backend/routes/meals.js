@@ -77,7 +77,10 @@ router.get('/:id', async (req, res) => {
 // POST create new meal
 router.post('/', upload.single('picture'), async (req, res) => {
   try {
-    const { name, links, meal_types } = req.body;
+    console.log('Full req.body:', JSON.stringify(req.body, null, 2));
+    const { name, links, meal_types, meal_source, recipe } = req.body;
+    console.log('Creating meal - meal_source:', meal_source);
+    console.log('meal_source type:', typeof meal_source);
     
     if (!name || !name.trim()) {
       return res.status(400).json({ error: 'Meal name is required' });
@@ -107,6 +110,40 @@ router.post('/', upload.single('picture'), async (req, res) => {
       }
     }
     
+    // Parse recipe object (optional)
+    let recipeObject = null;
+    if (recipe) {
+      try {
+        recipeObject = JSON.parse(recipe);
+        // Validate and clean recipe object
+        if (recipeObject && typeof recipeObject === 'object') {
+          const cleanedRecipe = {};
+          if (recipeObject.servings !== undefined && recipeObject.servings !== null && recipeObject.servings !== '') {
+            const servingsNum = parseInt(recipeObject.servings);
+            if (!isNaN(servingsNum) && servingsNum >= 1 && servingsNum <= 8) {
+              cleanedRecipe.servings = servingsNum;
+            }
+          }
+          if (recipeObject.ingredients !== undefined && recipeObject.ingredients !== null && recipeObject.ingredients.trim() !== '') {
+            cleanedRecipe.ingredients = recipeObject.ingredients.trim();
+          }
+          if (recipeObject.instructions !== undefined && recipeObject.instructions !== null && recipeObject.instructions.trim() !== '') {
+            cleanedRecipe.instructions = recipeObject.instructions.trim();
+          }
+          // Only add recipe if it has at least one field
+          if (Object.keys(cleanedRecipe).length > 0) {
+            recipeObject = cleanedRecipe;
+          } else {
+            recipeObject = null;
+          }
+        } else {
+          recipeObject = null;
+        }
+      } catch {
+        recipeObject = null;
+      }
+    }
+    
     const meals = await readJsonFile('meals.json');
     
     // Generate new ID
@@ -117,9 +154,12 @@ router.post('/', upload.single('picture'), async (req, res) => {
       name: name.trim(),
       picture_path: req.file ? `/uploads/${req.file.filename}` : null,
       links: linksArray,
-      meal_types: mealTypesArray
+      meal_types: mealTypesArray,
+      meal_source: (meal_source && meal_source.trim()) || null,
+      recipe: recipeObject
     };
     
+    console.log('Saving meal with meal_source:', newMeal.meal_source);
     meals.push(newMeal);
     await writeJsonFile('meals.json', meals);
     
@@ -133,7 +173,10 @@ router.post('/', upload.single('picture'), async (req, res) => {
 // PUT update meal
 router.put('/:id', upload.single('picture'), async (req, res) => {
   try {
-    const { name, links, meal_types } = req.body;
+    console.log('Full req.body:', JSON.stringify(req.body, null, 2));
+    const { name, links, meal_types, meal_source, recipe } = req.body;
+    console.log('Updating meal - meal_source:', meal_source);
+    console.log('meal_source type:', typeof meal_source);
     const mealId = parseInt(req.params.id);
     
     const meals = await readJsonFile('meals.json');
@@ -165,6 +208,47 @@ router.put('/:id', upload.single('picture'), async (req, res) => {
       }
       meal.links = linksArray;
     }
+    if (meal_source !== undefined) {
+      meal.meal_source = (meal_source && meal_source.trim()) || null;
+      console.log('Updated meal_source to:', meal.meal_source);
+    }
+    
+    // Handle recipe update (optional)
+    if (recipe !== undefined) {
+      if (recipe === null || recipe === '' || recipe === 'null') {
+        meal.recipe = null;
+      } else {
+        try {
+          let recipeObject = JSON.parse(recipe);
+          // Validate and clean recipe object
+          if (recipeObject && typeof recipeObject === 'object') {
+            const cleanedRecipe = {};
+            if (recipeObject.servings !== undefined && recipeObject.servings !== null && recipeObject.servings !== '') {
+              const servingsNum = parseInt(recipeObject.servings);
+              if (!isNaN(servingsNum) && servingsNum >= 1 && servingsNum <= 8) {
+                cleanedRecipe.servings = servingsNum;
+              }
+            }
+            if (recipeObject.ingredients !== undefined && recipeObject.ingredients !== null && recipeObject.ingredients.trim() !== '') {
+              cleanedRecipe.ingredients = recipeObject.ingredients.trim();
+            }
+            if (recipeObject.instructions !== undefined && recipeObject.instructions !== null && recipeObject.instructions.trim() !== '') {
+              cleanedRecipe.instructions = recipeObject.instructions.trim();
+            }
+            // Only add recipe if it has at least one field
+            if (Object.keys(cleanedRecipe).length > 0) {
+              meal.recipe = cleanedRecipe;
+            } else {
+              meal.recipe = null;
+            }
+          } else {
+            meal.recipe = null;
+          }
+        } catch {
+          meal.recipe = null;
+        }
+      }
+    }
     
     // Handle picture update
     if (req.file) {
@@ -181,6 +265,7 @@ router.put('/:id', upload.single('picture'), async (req, res) => {
     }
     
     meals[mealIndex] = meal;
+    console.log('Saving updated meal with meal_source:', meal.meal_source);
     await writeJsonFile('meals.json', meals);
     
     res.json(meal);

@@ -13,7 +13,13 @@ function MealForm() {
     name: '',
     meal_types: [],
     links: [],
-    picture: null
+    picture: null,
+    meal_source: '',
+    recipe: {
+      servings: 3,
+      ingredients: '',
+      instructions: ''
+    }
   });
   const [newLink, setNewLink] = useState('');
   const [loading, setLoading] = useState(false);
@@ -35,7 +41,13 @@ function MealForm() {
         name: meal.name,
         meal_types: meal.meal_types || [],
         links: meal.links || [],
-        picture: null
+        picture: null,
+        meal_source: meal.meal_source || '',
+        recipe: meal.recipe || {
+          servings: 3,
+          ingredients: '',
+          instructions: ''
+        }
       });
       if (meal.picture_path) {
         setPreviewImage(`${API_BASE_URL.replace('/api', '')}${meal.picture_path}`);
@@ -50,6 +62,17 @@ function MealForm() {
     setFormData(prev => ({
       ...prev,
       [name]: value
+    }));
+  };
+
+  const handleRecipeChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      recipe: {
+        ...prev.recipe,
+        [name]: value
+      }
     }));
   };
 
@@ -141,6 +164,19 @@ function MealForm() {
       formDataToSend.append('name', formData.name);
       formDataToSend.append('meal_types', JSON.stringify(formData.meal_types));
       formDataToSend.append('links', JSON.stringify(formData.links));
+      formDataToSend.append('meal_source', formData.meal_source || '');
+      console.log('Sending meal_source:', formData.meal_source);
+      
+      // Add recipe data if at least one field has content
+      const hasRecipeData = formData.recipe.servings || 
+                           (formData.recipe.ingredients && formData.recipe.ingredients.trim()) ||
+                           (formData.recipe.instructions && formData.recipe.instructions.trim());
+      if (hasRecipeData) {
+        formDataToSend.append('recipe', JSON.stringify(formData.recipe));
+      } else {
+        formDataToSend.append('recipe', JSON.stringify(null));
+      }
+      
       if (formData.picture) {
         formDataToSend.append('picture', formData.picture);
       }
@@ -228,6 +264,18 @@ function MealForm() {
         </div>
 
         <div className="form-group">
+          <label htmlFor="meal_source">Meal Source</label>
+          <input
+            type="text"
+            id="meal_source"
+            name="meal_source"
+            value={formData.meal_source}
+            onChange={handleInputChange}
+            placeholder="e.g., Grandma's recipe, Cookbook name, Restaurant name"
+          />
+        </div>
+
+        <div className="form-group">
           <label htmlFor="picture">Meal Picture</label>
           <input
             type="file"
@@ -289,6 +337,48 @@ function MealForm() {
             >
               Add Link
             </button>
+          </div>
+        </div>
+
+        <div className="form-group">
+          <label>Recipe</label>
+          <div className="recipe-section">
+            <div className="form-group">
+              <label htmlFor="servings">Servings</label>
+              <select
+                id="servings"
+                name="servings"
+                value={formData.recipe.servings || 3}
+                onChange={handleRecipeChange}
+                className="form-select"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
+                  <option key={num} value={num}>{num}</option>
+                ))}
+              </select>
+            </div>
+            <div className="form-group">
+              <label htmlFor="ingredients">Ingredients</label>
+              <textarea
+                id="ingredients"
+                name="ingredients"
+                value={formData.recipe.ingredients || ''}
+                onChange={handleRecipeChange}
+                placeholder="Enter ingredients (one per line or as a list)"
+                rows={6}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="instructions">Instructions</label>
+              <textarea
+                id="instructions"
+                name="instructions"
+                value={formData.recipe.instructions || ''}
+                onChange={handleRecipeChange}
+                placeholder="Enter cooking instructions"
+                rows={8}
+              />
+            </div>
           </div>
         </div>
 

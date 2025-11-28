@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './MealList.css';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
 
 function MealList() {
+  const navigate = useNavigate();
   const [meals, setMeals] = useState([]);
   const [allMeals, setAllMeals] = useState([]); // Store all meals for filtering
   const [loading, setLoading] = useState(true);
@@ -210,7 +211,11 @@ function MealList() {
       ) : viewMode === 'grid' ? (
         <div className="meals-grid">
           {meals.map(meal => (
-            <div key={meal.id} className="meal-card">
+            <div 
+              key={meal.id} 
+              className="meal-card meal-card-clickable"
+              onClick={() => navigate(`/meal/${meal.id}`)}
+            >
               {meal.picture_path ? (
                 <img
                   src={`${API_BASE_URL.replace('/api', '')}${meal.picture_path}`}
@@ -232,11 +237,16 @@ function MealList() {
                 <div className="meal-name">{meal.name}</div>
                 <div className="meal-types">
                   {meal.meal_types.map((type, idx) => (
-                    <span key={idx} className="meal-type-badge">
+                    <span key={idx} className={`meal-type-badge ${type}`}>
                       {type}
                     </span>
                   ))}
                 </div>
+                {meal.meal_source && (
+                  <div className="meal-source">
+                    <strong>Source:</strong> {meal.meal_source}
+                  </div>
+                )}
                 {meal.links && meal.links.length > 0 && (
                   <div className="meal-links">
                     {meal.links.map((link, idx) => (
@@ -251,7 +261,7 @@ function MealList() {
                     ))}
                   </div>
                 )}
-                <div className="meal-actions">
+                <div className="meal-actions" onClick={(e) => e.stopPropagation()}>
                   <Link
                     to={`/meal/edit/${meal.id}`}
                     className="btn btn-secondary btn-small"
@@ -259,7 +269,10 @@ function MealList() {
                     Edit
                   </Link>
                   <button
-                    onClick={() => handleDelete(meal.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete(meal.id);
+                    }}
                     className="btn-icon btn-delete"
                     title="Delete meal"
                   >
@@ -276,7 +289,11 @@ function MealList() {
       ) : (
         <div className="meals-list">
           {meals.map(meal => (
-            <div key={meal.id} className="meal-list-item">
+            <div 
+              key={meal.id} 
+              className="meal-list-item meal-list-item-clickable"
+              onClick={() => navigate(`/meal/${meal.id}`)}
+            >
               <div className="meal-list-image-container">
                 {meal.picture_path ? (
                   <img
@@ -301,12 +318,17 @@ function MealList() {
                   <div className="meal-list-name">{meal.name}</div>
                   <div className="meal-types">
                     {meal.meal_types.map((type, idx) => (
-                      <span key={idx} className="meal-type-badge">
+                      <span key={idx} className={`meal-type-badge ${type}`}>
                         {type}
                       </span>
                     ))}
                   </div>
                 </div>
+                {meal.meal_source && (
+                  <div className="meal-source">
+                    <strong>Source:</strong> {meal.meal_source}
+                  </div>
+                )}
                 {meal.links && meal.links.length > 0 && (
                   <div className="meal-links">
                     {meal.links.map((link, idx) => (
@@ -322,7 +344,7 @@ function MealList() {
                   </div>
                 )}
               </div>
-              <div className="meal-list-actions">
+              <div className="meal-list-actions" onClick={(e) => e.stopPropagation()}>
                 <Link
                   to={`/meal/edit/${meal.id}`}
                   className="btn btn-secondary btn-small"
@@ -330,7 +352,10 @@ function MealList() {
                   Edit
                 </Link>
                 <button
-                  onClick={() => handleDelete(meal.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDelete(meal.id);
+                  }}
                   className="btn-icon btn-delete"
                   title="Delete meal"
                 >
