@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "week_start_date": "2025-11-17",
+    "menu_data": {
+      "monday": {
+        "breakfast": null,
+        "lunch": 2,
+        "dinner": 2
+      },
+      "tuesday": {
+        "breakfast": null,
+        "lunch": 3,
+        "dinner": 2
+      },
+      "wednesday": {
+        "breakfast": null,
+        "lunch": 4,
+        "dinner": 2
+      },
+      "thursday": {
+        "breakfast": null,
+        "lunch": 1,
+        "dinner": 2
+      },
+      "friday": {
+        "breakfast": null,
+        "lunch": 1,
+        "dinner": 2
+      },
+      "saturday": {
+        "breakfast": null,
+        "lunch": 1,
+        "dinner": 2
+      },
+      "sunday": {
+        "breakfast": null,
+        "lunch": 4,
+        "dinner": 2
+      }
+    },
+    "created_at": "2025-11-23T00:09:31.204Z"
+  },
+  {
+    "id": 2,
+    "week_start_date": "2025-11-24",
+    "menu_data": {
+      "monday": {
+        "breakfast": 6,
+        "lunch": 6,
+        "dinner": 6
+      },
+      "tuesday": {
+        "breakfast": 6,
+        "lunch": 5,
+        "dinner": 6
+      },
+      "wednesday": {
+        "breakfast": 6,
+        "lunch": 6,
+        "dinner": 6
+      },
+      "thursday": {
+        "breakfast": 6,
+        "lunch": 5,
+        "dinner": 6
+      },
+      "friday": {
+        "breakfast": 6,
+        "lunch": 5,
+        "dinner": 6
+      },
+      "saturday": {
+        "breakfast": 6,
+        "lunch": 2,
+        "dinner": 6
+      },
+      "sunday": {
+        "breakfast": 6,
+        "lunch": 5,
+        "dinner": 6
+      }
+    },
+    "created_at": "2025-11-27T19:24:36.550Z"
+  }
+]
+

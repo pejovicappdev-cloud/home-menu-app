@@ -1,0 +1,26 @@
+.meal-selector-container {
+  background: white;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.5rem 0;
+}
+
+.meal-selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.meal-selector-header h3 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+
+
+
+
+
+

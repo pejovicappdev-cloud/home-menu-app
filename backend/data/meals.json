@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "name": "Musaka od krompira",
+    "picture_path": "/uploads/meal-1764279179081-900519456.webp",
+    "links": [],
+    "meal_types": [
+      "lunch"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Pica",
+    "picture_path": "/uploads/meal-1764279305464-476221509.webp",
+    "links": [],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Krompir paprikaš",
+    "picture_path": "/uploads/meal-1764278825923-840782726.jpg",
+    "links": [],
+    "meal_types": [
+      "lunch"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Ćuretina sa mlincima",
+    "picture_path": "/uploads/meal-1763856554409-726440538.jpg",
+    "links": [
+      "https://www.youtube.com/watch?v=z6g-6EpKh6Y&list=PLO3c5z8bRYBLTIya4arw_td_hlYkAHJaH&index=11"
+    ],
+    "meal_types": [
+      "lunch"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Bečka šnicla sa kukuruzom šećercem",
+    "picture_path": "/uploads/meal-1764269068009-900562097.webp",
+    "links": [
+      "https://www.youtube.com/watch?v=hR_ERC6IcKM",
+      "https://ona.telegraf.rs/recepti-i-priprema/3456073-originalni-recept-za-becku-sniclu-pripremite-savrsenstvo-u-svojoj-kuhinji"
+    ],
+    "meal_types": [
+      "lunch"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Ananas",
+    "picture_path": "/uploads/meal-1764271433067-298540445.jpg",
+    "links": [],
+    "meal_types": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Ćevapi",
+    "picture_path": "/uploads/meal-1764279804770-741858342.webp",
+    "links": [],
+    "meal_types": [
+      "dinner",
+      "lunch"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Kajgana",
+    "picture_path": "/uploads/meal-1764279662927-86883724.jpg",
+    "links": [],
+    "meal_types": [
+      "breakfast",
+      "dinner"
+    ]
+  }
+]
+
